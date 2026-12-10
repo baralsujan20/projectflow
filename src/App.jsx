@@ -2,23 +2,53 @@
 import { useState } from 'react';
 import './App.css';
 
-// 1. Navbar Component
+// Project data
+const projects = [
+  {
+    title: 'Weather App',
+    category: 'JavaScript',
+    description:
+      'A responsive weather application with live weather updates, city search, temperature conversion, and a 5-day forecast.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Open-Meteo API'],
+    github: 'https://github.com/baralsujan20/weather-app',
+    demo: 'https://weather-forecasteapp.netlify.app/',
+  },
+  {
+    title: 'E-commerce Website',
+    category: 'Frontend Development',
+    description:
+      'An e-commerce website interface featuring product sections, navigation, and a responsive shopping layout.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/baralsujan20',
+    demo: null,
+  },
+  {
+    title: 'Task Manager',
+    category: 'JavaScript',
+    description:
+      'A task management application that allows users to add, complete, and delete tasks.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Local Storage'],
+    github: 'https://github.com/baralsujan20',
+    demo: null,
+  },
+];
+
+// Navbar Component
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <nav className="navbar">
-      <h2 className="logo">Sujan.dev</h2>
+      <a href="#home" className="logo" onClick={closeMenu}>
+        Sujan.dev
+      </a>
 
       <button
         className="menu-toggle"
-        type="button"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation menu"
+        aria-label="Toggle navigation"
         aria-expanded={menuOpen}
       >
         {menuOpen ? '✕' : '☰'}
@@ -35,89 +65,102 @@ function Navbar() {
   );
 }
 
-// 2. Hero Component
+// Hero Component
 function Hero() {
   return (
-    <section id="home" className="hero">
-      <p className="intro">HELLO, I'M</p>
+    <section className="hero" id="home">
+      <div className="hero-content">
+        <p className="hero-subtitle">Hello, I'm</p>
 
-      <h1>Sujan Baral</h1>
+        <h1>Sujan Baral</h1>
 
-      <h2>Aspiring Frontend Developer</h2>
+        <h2>Frontend Developer</h2>
 
-      <p className="description">
-        I build modern websites and enjoy turning
-        creative ideas into interactive digital
-        experiences. Currently learning React
-        and improving my development skills.
-      </p>
+        <p>
+          I build responsive and user-friendly websites using modern
+          web technologies. I'm passionate about learning, creating,
+          and turning ideas into real-world projects.
+        </p>
 
-      <div className="hero-buttons">
-        <a href="#projects" className="primary-btn">
-          View My Projects
-        </a>
+        <div className="hero-buttons">
+          <a href="#projects" className="btn btn-primary">
+            View My Work
+          </a>
 
-        <a href="#contact" className="secondary-btn">
-          Contact Me
-        </a>
-      </div>
+          <a href="#contact" className="btn btn-secondary">
+            Contact Me
+          </a>
+        </div>
 
-      <div className="social-links">
-        <a
-          href="https://github.com/baralsujan20"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
+        <div className="social-links">
+          <a
+            href="https://github.com/baralsujan20"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
 
-        <a
-          href="https://www.linkedin.com/in/sujan-baral20/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          LinkedIn
-        </a>
+          <a
+            href="https://www.linkedin.com/in/sujan-baral20/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
       </div>
     </section>
   );
 }
 
-// 3. About Component
+// About Component
 function About() {
   return (
-    <section id="about" className="about">
-      <h2>About Me</h2>
+    <section className="about section" id="about">
+      <div className="section-heading">
+        <h2>About Me</h2>
+        <p>Get to know me</p>
+      </div>
 
-      <p>
-        I'm an aspiring frontend developer passionate
-        about building modern and user-friendly websites.
-        I enjoy learning new technologies and solving
-        problems through code.
-      </p>
+      <div className="about-content">
+        <p>
+          I'm Sujan Baral, an aspiring Frontend Developer currently
+          studying BBS at Nepal Commerce Campus.
+        </p>
 
-      <p>
-        Currently, I'm focusing on JavaScript, React,
-        and responsive web development while building
-        practical projects to improve my skills.
-      </p>
+        <p>
+          I'm developing my skills in HTML, CSS, JavaScript, and React.
+          I enjoy building practical projects and continuously improving
+          my problem-solving and development skills.
+        </p>
+
+        <p>
+          My goal is to become a skilled web developer and contribute
+          to real-world projects while growing as a developer.
+        </p>
+      </div>
     </section>
   );
 }
 
-// 4. Skills Component
+// Skills Component
 function Skills() {
   const skills = [
-    'HTML',
-    'CSS',
+    'HTML5',
+    'CSS3',
     'JavaScript',
     'React',
-    'Git & GitHub'
+    'Git',
+    'GitHub',
   ];
 
   return (
-    <section id="skills" className="skills">
-      <h2>My Skills</h2>
+    <section className="skills section" id="skills">
+      <div className="section-heading">
+        <h2>My Skills</h2>
+        <p>Technologies I'm learning and working with</p>
+      </div>
 
       <div className="skills-container">
         {skills.map((skill) => (
@@ -130,211 +173,182 @@ function Skills() {
   );
 }
 
-// 5. Projects Component
+// Projects Component
 function Projects() {
-  const projects = [
-    {
-      id: 1,
-      title: 'Weather App',
-      description:
-        'A weather application that displays current weather information.',
-      tech: 'HTML, CSS, JavaScript',
-      github: 'https://github.com/baralsujan20',
-      demo: null
-    },
-    {
-      id: 2,
-      title: 'E-commerce Website',
-      description:
-        'An online shopping website with product listings and a responsive layout.',
-      tech: 'HTML, CSS, JavaScript',
-      github: 'https://github.com/baralsujan20',
-      demo: null
-    },
-    {
-      id: 3,
-      title: 'Task Manager',
-      description:
-        'A task management application to add, complete, and delete tasks.',
-      tech: 'JavaScript, React',
-      github: 'https://github.com/baralsujan20',
-      demo: null
-    }
-  ];
-
   return (
-    <section id="projects" className="projects">
-      <h2>My Projects</h2>
+    <section className="projects section" id="projects">
+      <div className="section-heading">
+        <h2>My Projects</h2>
+        <p>Some projects I've built during my learning journey</p>
+      </div>
 
       <div className="projects-container">
         {projects.map((project) => (
-          <div className="project-card" key={project.id}>
-            <h3>{project.title}</h3>
+          <article className="project-card" key={project.title}>
+            <div className="project-info">
+              <span className="project-category">
+                {project.category}
+              </span>
 
-            <p>{project.description}</p>
+              <h3>{project.title}</h3>
 
-            <span>{project.tech}</span>
+              <p>{project.description}</p>
 
-            <div className="project-buttons">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="github-btn"
-              >
-                GitHub
-              </a>
+              <div className="tech-stack">
+                {project.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
 
-              {project.demo ? (
+              <div className="project-buttons">
                 <a
-                  href={project.demo}
+                  href={project.github}
                   target="_blank"
-                  rel="noreferrer"
-                  className="demo-btn"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
                 >
-                  Live Demo
+                  GitHub
                 </a>
-              ) : (
-                <button
-                  className="demo-btn"
-                  type="button"
-                  disabled
-                  title="This project has not been deployed yet"
-                >
-                  Coming Soon
-                </button>
-              )}
+
+                {project.demo ? (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Live Demo ↗
+                  </a>
+                ) : (
+                  <button className="btn btn-disabled" disabled>
+                    Coming Soon
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
   );
 }
 
-// 6. Contact Component
+// Contact Component
 function Contact() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      return;
-    }
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
     setSubmitted(true);
 
-    setName('');
-    setEmail('');
-    setMessage('');
-  }
+    setFormData({
+      name: '',
+      email: '',
+      message: '',
+    });
+  };
 
   return (
-    <section id="contact" className="contact">
-      <h2>Contact Me</h2>
+    <section className="contact section" id="contact">
+      <div className="section-heading">
+        <h2>Contact Me</h2>
+        <p>Let's connect and work together</p>
+      </div>
 
-      <p className="contact-description">
-        Have a project or opportunity? Feel free to contact me.
-      </p>
-
-      <form onSubmit={handleSubmit}>
+      <form className="contact-form" onSubmit={handleSubmit}>
         <input
           type="text"
+          name="name"
           placeholder="Your Name"
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-            setSubmitted(false);
-          }}
+          value={formData.name}
+          onChange={handleChange}
           required
         />
 
         <input
           type="email"
+          name="email"
           placeholder="Your Email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-            setSubmitted(false);
-          }}
+          value={formData.email}
+          onChange={handleChange}
           required
         />
 
         <textarea
+          name="message"
           placeholder="Your Message"
-          value={message}
-          onChange={(event) => {
-            setMessage(event.target.value);
-            setSubmitted(false);
-          }}
+          rows="5"
+          value={formData.message}
+          onChange={handleChange}
           required
         />
 
-        <button type="submit">
+        <button type="submit" className="btn btn-primary">
           Send Message
         </button>
-      </form>
 
-      {submitted && (
-        <p className="success-message" role="status">
-          Thank you! Your form was submitted successfully.
-        </p>
-      )}
+        {submitted && (
+          <p className="success-message">
+            Thank you! Your message has been entered successfully.
+          </p>
+        )}
+      </form>
     </section>
   );
 }
 
-// 7. Footer Component
+// Footer Component
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-content">
-        <h2 className="footer-logo">Sujan.dev</h2>
+      <h3>Sujan.dev</h3>
 
-        <p>
-          Building modern websites and learning something new every day.
-        </p>
+      <p>
+        Designed and built by Sujan Baral.
+      </p>
 
-        <div className="footer-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+      <div className="footer-links">
+        <a
+          href="https://github.com/baralsujan20"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
 
-        <div className="footer-socials">
-          <a
-            href="https://github.com/baralsujan20"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/sujan-baral20/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-        </div>
+        <a
+          href="https://www.linkedin.com/in/sujan-baral20/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
       </div>
 
-      <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Sujan Baral. All rights reserved.
-        </p>
-      </div>
+      <p>
+        © {new Date().getFullYear()} Sujan Baral. All rights reserved.
+      </p>
     </footer>
   );
 }
 
-// 8. Main App Component
+// Main App Component
 function App() {
   return (
     <div className="app">
@@ -350,3 +364,4 @@ function App() {
 }
 
 export default App;
+
